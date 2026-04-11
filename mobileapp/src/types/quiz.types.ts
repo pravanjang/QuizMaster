@@ -10,6 +10,8 @@ export interface Question {
   id: string;
   text: string;
   options: Answer[];
+  answer?: string;
+  selectedOptionId?: string;
   hint?: string;
 }
 

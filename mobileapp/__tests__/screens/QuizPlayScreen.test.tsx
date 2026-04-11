@@ -8,6 +8,14 @@ import { mockQuiz } from '../helpers/mockData';
 import { RootStackParamList } from '../../src/navigation/routes';
 import { QuizPlayScreen } from '../../src/screens/QuizPlayScreen';
 
+const mockValidateAnswer = jest.fn();
+
+jest.mock('../../src/hooks/useSubmitAnswer', () => ({
+  useSubmitAnswer: () => ({
+    validateAnswer: mockValidateAnswer,
+  }),
+}));
+
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const HomeStubScreen: React.FC = () => <Text>Home Screen</Text>;
@@ -30,6 +38,12 @@ const renderScreen = (quiz = mockQuiz()) => {
 };
 
 describe('QuizPlayScreen', () => {
+  beforeEach(() => {
+    mockValidateAnswer.mockImplementation(async ({ selectedAnswerId }: { selectedAnswerId: string }) => {
+      return selectedAnswerId.endsWith('1');
+    });
+  });
+
   it('renders current question text', () => {
     const quiz = mockQuiz({
       questions: [

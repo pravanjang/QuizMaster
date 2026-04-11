@@ -19,6 +19,7 @@ export const mockQuestion = (overrides: Partial<Question> = {}): Question => ({
   id: nextId('question'),
   text: 'Mock question text',
   options: [mockAnswer({ text: 'Correct option' }), mockAnswer({ text: 'Alternative option' })],
+  answer: `enc-${nextId('answer-key')}`,
   hint: 'Mock hint',
   ...overrides,
 });

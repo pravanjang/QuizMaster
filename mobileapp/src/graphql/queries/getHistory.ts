@@ -13,6 +13,8 @@ export const GET_HISTORY = gql`
           questions {
             id
             text
+            answer
+            selectedOptionId
             options {
               id
               text

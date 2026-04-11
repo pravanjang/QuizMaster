@@ -10,6 +10,7 @@ export const GENERATE_QUIZ = gql`
       questions {
         id
         text
+        answer
         hint
         options {
           id

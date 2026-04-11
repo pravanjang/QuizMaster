@@ -2,6 +2,14 @@ import { useMemo, useState } from 'react';
 
 import { Question, Quiz } from '../types/quiz.types';
 
+interface ValidateAnswerInput {
+  questionId: string;
+  selectedAnswerId: string;
+  encryptedAnswerId: string;
+}
+
+type ValidateAnswerFn = (input: ValidateAnswerInput) => Promise<boolean>;
+
 interface UseQuizSessionResult {
   question: Question | null;
   currentIndex: number;
@@ -11,11 +19,11 @@ interface UseQuizSessionResult {
   reset: () => void;
 }
 
-/**
- * Manages local quiz play state. The first answer option is treated as correct
- * for local-only scoring in the initial scaffold.
- */
-export const useQuizSession = (quiz: Quiz): UseQuizSessionResult => {
+/** Manages quiz state and supports backend answer validation for stateless scoring. */
+export const useQuizSession = (
+  quiz: Quiz,
+  validateAnswer?: ValidateAnswerFn,
+): UseQuizSessionResult => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [correctCount, setCorrectCount] = useState<number>(0);
 
@@ -43,13 +51,31 @@ export const useQuizSession = (quiz: Quiz): UseQuizSessionResult => {
     }
 
     const currentQuestion = quiz.questions[currentIndex];
-    const correctAnswerId = currentQuestion.options[0]?.id;
+    const applyResult = (isCorrect: boolean): void => {
+      if (isCorrect) {
+        setCorrectCount((previous) => previous + 1);
+      }
 
-    if (correctAnswerId && answerId === correctAnswerId) {
-      setCorrectCount((previous) => previous + 1);
+      setCurrentIndex((previous) => previous + 1);
+    };
+
+    if (validateAnswer && currentQuestion.answer) {
+      void validateAnswer({
+        questionId: currentQuestion.id,
+        selectedAnswerId: answerId,
+        encryptedAnswerId: currentQuestion.answer,
+      })
+        .then((isCorrect) => {
+          applyResult(isCorrect);
+        })
+        .catch(() => {
+          applyResult(false);
+        });
+      return;
     }
 
-    setCurrentIndex((previous) => previous + 1);
+    const fallbackCorrectAnswerId = currentQuestion.options[0]?.id;
+    applyResult(Boolean(fallbackCorrectAnswerId && answerId === fallbackCorrectAnswerId));
   };
 
   const reset = (): void => {

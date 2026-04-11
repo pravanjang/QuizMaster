@@ -3,6 +3,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { QuestionCard } from '../components/QuestionCard';
+import { useSubmitAnswer } from '../hooks/useSubmitAnswer';
 import { ScoreCard } from '../components/ScoreCard';
 import { useQuizSession } from '../hooks/useQuizSession';
 import { RootStackParamList } from '../navigation/routes';
@@ -12,7 +13,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'QuizPlay'>;
 /** Renders quiz questions one-by-one and final score summary. */
 export const QuizPlayScreen: React.FC<Props> = ({ navigation, route }) => {
   const { quiz } = route.params;
-  const { question, currentIndex, isComplete, score, submitAnswer } = useQuizSession(quiz);
+  const { validateAnswer } = useSubmitAnswer();
+  const { question, currentIndex, isComplete, score, submitAnswer } = useQuizSession(quiz, validateAnswer);
 
   if (isComplete) {
     return (
