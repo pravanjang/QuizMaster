@@ -3,22 +3,32 @@
     "name": "QuizMaster",
     "slug": "quizmaster-mobileapp",
     "version": "1.0.0",
+    "icon": "./assets/logo.png",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "assetBundlePatterns": [
       "**/*"
     ],
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#00112B"
+    },
     "ios": {
+      "icon": "./assets/logo.png",
       "supportsTablet": true,
       "bundleIdentifier": "com.demo.quizmaster.mobile"
     },
     "android": {
+      "icon": "./assets/logo.png",
       "adaptiveIcon": {
+        "foregroundImage": "./assets/logo.png",
         "backgroundColor": "#0F766E"
       }
     },
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "favicon": "./assets/logo.png"
     }
   }
 }

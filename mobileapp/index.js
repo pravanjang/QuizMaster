@@ -1,5 +1,4 @@
-import { registerRootComponent } from 'expo';
+const { AppRegistry } = require('react-native');
+const App = require('./App').default;
 
-import App from './App';
-
-registerRootComponent(App);
+AppRegistry.registerComponent('main', () => App);
