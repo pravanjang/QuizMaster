@@ -1,0 +1,56 @@
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python (backend)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+
+# Node / React Native (mobileapp)
+node_modules/
+.expo/
+.expo-shared/
+*.tsbuildinfo
+
+# React Native / Metro / build outputs
+android/
+android/.gradle/
+android/app/build/
+android/build/
+ios/
+ios/build/
+ios/Pods/
+metro-cache/
+
+# Test / coverage outputs
+coverage/
+.jest/
+
+# Build artifacts
+dist/
+build/

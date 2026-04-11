@@ -1,0 +1,45 @@
+{
+  "name": "quizmaster-mobileapp",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@apollo/client": "^3.13.8",
+    "@babel/runtime": "^7.29.2",
+    "@react-navigation/native": "^6.1.18",
+    "@react-navigation/native-stack": "^6.11.0",
+    "expo": "~51.0.39",
+    "graphql": "^16.11.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-native": "0.74.5",
+    "react-native-safe-area-context": "^4.11.1",
+    "react-native-screens": "^3.34.0",
+    "react-native-web": "~0.19.13",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^13.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^29.5.14",
+    "@types/react": "^18.3.18",
+    "@types/react-test-renderer": "^18.3.1",
+    "babel-jest": "^29.7.0",
+    "babel-preset-expo": "^11.0.15",
+    "eslint": "^8.57.1",
+    "eslint-config-expo": "~7.1.2",
+    "jest": "^29.7.0",
+    "react-test-renderer": "18.2.0",
+    "typescript": "5.5.4"
+  }
+}
