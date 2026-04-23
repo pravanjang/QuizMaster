@@ -127,10 +127,8 @@ describe('useGenerateQuiz', () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => {
       return React.createElement(
         ApolloProvider,
-        {
-          client,
-          children: React.createElement(MockedProvider, { mocks }, children),
-        },
+        { client },
+        React.createElement(MockedProvider, { mocks }, children),
       );
     };
 
